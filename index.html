@@ -109,12 +109,49 @@
             }
         }
 
+        /* تأثيرات كهربائية إضافية */
+        .electric-sparks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, var(--neon-blue), transparent);
+            opacity: 0;
+            animation: spark-animation 3s infinite;
+        }
+
+        @keyframes spark-animation {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+        }
+
         /* النافذة العلوية */
         .navbar {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(5, 19, 38, 0.9);
+            background: rgba(5, 19, 38, 0.95);
             backdrop-filter: blur(15px);
             z-index: 1000;
             padding: 18px 0;
@@ -125,7 +162,7 @@
         .navbar.scrolled {
             padding: 12px 0;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-            background: rgba(5, 19, 38, 0.95);
+            background: rgba(5, 19, 38, 0.98);
         }
 
         .nav-container {
@@ -923,6 +960,7 @@
             /* التأكد من ظهور الصورة بألوانها الطبيعية */
             filter: none !important;
         }
+
         /* قسم التواصل */
         .contact {
             background: linear-gradient(180deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
@@ -1226,7 +1264,7 @@
                 top: 80px;
                 gap: 0;
                 flex-direction: column;
-                background: rgba(5, 19, 38, 0.95);
+                background: rgba(5, 19, 38, 0.98);
                 width: 100%;
                 text-align: center;
                 transition: 0.3s;
@@ -1274,15 +1312,19 @@
                 max-width: 300px;
                 justify-content: center;
             }
+
+            .nav-container {
+                padding: 0 20px;
+            }
         }
 
         @media (max-width: 576px) {
             .hero {
-                padding: 140px 20px 60px;
+                padding: 140px 15px 60px;
             }
             
             section {
-                padding: 80px 20px;
+                padding: 80px 15px;
             }
             
             .hero h1 {
@@ -1305,6 +1347,55 @@
             
             .cert-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .logos-container {
+                gap: 30px;
+            }
+
+            .logo-item {
+                width: 120px;
+                height: 70px;
+            }
+
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+
+            .logo-item {
+                width: 100px;
+                height: 60px;
             }
         }
 
@@ -1398,6 +1489,9 @@
         <circle class="circuit-node" cx="1000" cy="900" r="3" />
     </svg>
 
+    <!-- تأثيرات كهربائية إضافية -->
+    <div class="electric-sparks" id="electricSparks"></div>
+
     <!-- النافذة العلوية -->
     <nav class="navbar">
         <div class="nav-container">
@@ -1455,7 +1549,7 @@
             <h2 class="section-title" data-i18n="about.title">نبذة عني</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p data-i18n="about.p1">طالب في  جامعة حلوان للتكنولوجيا الدولية، يدرس للحصول علي بكالوريوس تكنولوجي. محترف في تصميم وتنفيذ دوائر التحكم الكلاسيكية والمودرن، وبرمجة PLC لشركات Siemens وSchneider، مع خبرة في AutoCAD، MATLAB، وTIA Portal. أمتلك أيضًا خبرة في التسويق والمبيعات والدعم الفني.</p>
+                    <p data-i18n="about.p1">خريج جامعة حلوان للتكنولوجيا الدولية، حاصل على بكالوريوس تكنولوجي. محترف في تصميم وتنفيذ دوائر التحكم الكلاسيكية والمودرن، وبرمجة PLC لشركات Siemens وSchneider، مع خبرة في AutoCAD، MATLAB، وTIA Portal. أمتلك أيضًا خبرة في التسويق والمبيعات والدعم الفني.</p>
                     <p data-i18n="about.p2">مهندس تحكم مبتكر يتمتع بخبرة واسعة في تصميم وتنفيذ أنظمة التحكم الآلي. أمتلك القدرة على تطوير حلول تقنية متقدمة لتحسين الكفاءة التشغيلية وضمان أعلى معايير الجودة والأمان في المشاريع الصناعية.</p>
                 </div>
             </div>
@@ -1492,7 +1586,7 @@
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date" data-i18n="experience.otis.date">2025 - الحاضر</div>
+                        <div class="timeline-date" data-i18n="experience.otis.date">2022 - الحاضر</div>
                         <div class="timeline-company">Otis Elevators Company</div>
                         <div class="timeline-role" data-i18n="experience.otis.role">مهندس تحكم</div>
                         <ul class="timeline-achievements">
@@ -1504,7 +1598,7 @@
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date" data-i18n="experience.united.date">2024</div>
+                        <div class="timeline-date" data-i18n="experience.united.date">2021</div>
                         <div class="timeline-company">United Electric (Schneider Electric Partner)</div>
                         <div class="timeline-role" data-i18n="experience.united.role">متدرّب في مراقبة الجودة</div>
                         <ul class="timeline-achievements">
@@ -1515,7 +1609,7 @@
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date" data-i18n="experience.gms.date">2023</div>
+                        <div class="timeline-date" data-i18n="experience.gms.date">2020</div>
                         <div class="timeline-company">GMS Factory (ABB Partner)</div>
                         <div class="timeline-role" data-i18n="experience.gms.role">متدرّب في التصميم والتحكم</div>
                         <ul class="timeline-achievements">
@@ -1526,7 +1620,7 @@
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <div class="timeline-date" data-i18n="experience.venus.date">2022</div>
+                        <div class="timeline-date" data-i18n="experience.venus.date">2019</div>
                         <div class="timeline-company">Venus Paper Factory</div>
                         <div class="timeline-role" data-i18n="experience.venus.role">مشغل ماكينات</div>
                         <ul class="timeline-achievements">
@@ -1759,13 +1853,7 @@
                 <div class="logo-item">
                     <img src="assets/logos/european-institute.jpg" alt="European Institute">
                 </div>
-          
-            <div class="logo-item">
-                    <img src="assets/logos/lecd.jpg" alt="European Institute">
-                </div>
-  
-          
-              </div>
+            </div>
         </div>
     </section>
 
@@ -1854,6 +1942,28 @@
     </div>
 
     <script>
+        // وظيفة إنشاء تأثيرات الكهرباء
+        function createElectricSparks() {
+            const sparksContainer = document.getElementById('electricSparks');
+            const sparksCount = 15;
+            
+            for (let i = 0; i < sparksCount; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                
+                // مواضع عشوائية
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+                
+                spark.style.left = `${left}%`;
+                spark.style.animationDelay = `${delay}s`;
+                spark.style.animationDuration = `${duration}s`;
+                
+                sparksContainer.appendChild(spark);
+            }
+        }
+
         // وظيفة تبديل اللغة
         const languageToggle = document.getElementById('languageToggle');
         const htmlElement = document.documentElement;
@@ -2119,7 +2229,7 @@
             });
         });
 
-       // وظيفة اللايت بوكس
+        // وظيفة اللايت بوكس
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = lightbox.querySelector('img');
         const lightboxClose = lightbox.querySelector('.lightbox-close');
@@ -2133,7 +2243,7 @@
                 document.body.style.overflow = 'hidden';
             });
         });
- 
+
         lightboxClose.addEventListener('click', () => {
             lightbox.classList.remove('active');
             document.body.style.overflow = 'auto';
@@ -2216,6 +2326,9 @@
         window.addEventListener('DOMContentLoaded', () => {
             // إضافة class visible لقسم البطل فورًا
             document.querySelector('.hero').classList.add('visible');
+            
+            // إنشاء تأثيرات الكهرباء
+            createElectricSparks();
         });
     </script>
 </body>
